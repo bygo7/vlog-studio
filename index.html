@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vlog Studio: a vlog editor for full camera rolls</title>
+<meta name="description" content="Drop in your phone clips. Claude edits the vlog on your Mac, and you change it by asking. Your first vlog is free.">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav__in">
+    <a class="brand" href="#top" aria-label="Vlog Studio, back to the top">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7.5v9l7.5-4.5z"/></svg></span>
+      <span class="brand__name">Vlog Studio</span>
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#where">Privacy</a>
+    </nav>
+    <div class="nav__end">
+      <a class="nav__quiet" href="#price">Price</a>
+      <a class="btn btn--small" href="#start">Try it free</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. Hero: the headline, one sentence, the action, then the product playing below it -->
+<section class="hero" id="top">
+  <div class="container hero__in">
+    <h1 class="hero__head">A vlog editor for full camera rolls</h1>
+    <p class="hero__lede">Drop in your clips. Claude edits the vlog. Ask for changes.</p>
+    <div class="hero__actions">
+      <a class="btn" href="#start">Make your first vlog free<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="textlink" href="#price">Then credit packs from $25</a>
+    </div>
+  </div>
+</section>
+
+<!-- 1b. The product playing, right under the hero -->
+<section class="stage-sec" id="how" aria-label="How it works">
+  <div class="container">
+    <figure class="stage" data-stage aria-label="Vlog Studio making a vlog, in four steps">
+      <div class="stage__frame">
+        <div class="screens" data-screen-root>
+
+          <!-- Screen 1: drop the clips -->
+          <div class="screen s-drop" id="sc-1" role="tabpanel" aria-labelledby="tab-1" data-screen="0">
+            <div class="app-bar"><span class="app-logo" aria-hidden="true"></span><b>Vlog Studio</b><span class="app-bar__more" aria-hidden="true">···</span></div>
+            <div class="s-drop__body">
+              <p class="s-drop__title">Turn your clips into a vlog</p>
+              <p class="s-drop__sub">Drop in your videos and say what the vlog is about. Claude edits it for you.</p>
+              <div class="s-drop__box">
+                <p class="s-drop__prompt"><span data-type="A long weekend in Lisbon, about 6 minutes, cheerful. End at the sea.">A long weekend in Lisbon, about 6 minutes, cheerful. End at the sea.</span><i class="caret" aria-hidden="true"></i></p>
+                <div class="s-drop__clips">
+                  <img src="images/metro-steps.jpg" alt=""><img src="images/tram.jpg" alt=""><img src="images/alley.jpg" alt=""><img src="images/market.jpg" alt=""><img src="images/sea-wall.jpg" alt=""><img src="images/beach-dusk.jpg" alt=""><span class="s-drop__count">48 clips</span>
+                </div>
+                <div class="s-drop__row"><span class="ui-ghost">+ Videos</span><span class="ui-ghost">Folder</span><span class="ui-ai">Make my vlog</span></div>
+              </div>
+              <p class="s-drop__foot">Your videos stay on this Mac.</p>
+            </div>
+            <span class="cursor cursor--you" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 1l11 6-5 1.5L6 14z"/></svg><b>You</b></span>
+          </div>
+
+          <!-- Screen 2: Claude makes the cut -->
+          <div class="screen s-make" id="sc-2" role="tabpanel" aria-labelledby="tab-2" data-screen="1">
+            <div class="app-bar"><span class="app-logo" aria-hidden="true"></span><b>Vlog Studio</b><span class="app-bar__proj">lisbon-weekend</span></div>
+            <div class="s-make__body">
+              <div class="s-make__steps">
+                <p class="s-make__title">Making your vlog</p>
+                <ol>
+                  <li class="done">Import 48 clips</li>
+                  <li class="done">Turn speech into captions</li>
+                  <li class="done">Describe each clip</li>
+                  <li class="now">Write the story</li>
+                  <li>Make the cut</li>
+                </ol>
+                <div class="s-make__bar" aria-hidden="true"><i></i></div>
+              </div>
+              <ul class="s-make__notes">
+                <li><img src="images/metro-steps.jpg" alt=""><div><b>C03</b> A parent and child walk down into the metro. Best moment 0:04.</div></li>
+                <li><img src="images/tram.jpg" alt=""><div><b>C11</b> Tram 28 climbs the hill, bell ringing. Best moment 0:09.</div></li>
+                <li><img src="images/market.jpg" alt=""><div><b>C24</b> Morning market, someone asks for peaches. Best moment 0:02.</div></li>
+                <li><img src="images/beach-dusk.jpg" alt=""><div><b>C41</b> Two people walk the wet sand at dusk. Best moment 0:12.</div></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Screen 3: the Edit page, changed by asking -->
+          <div class="screen s-edit" id="sc-3" role="tabpanel" aria-labelledby="tab-3" data-screen="2">
+            <div class="app-bar"><span class="app-logo" aria-hidden="true"></span><b>lisbon-weekend</b><span class="app-bar__dim">6:12</span><span class="app-tabs"><span class="on">Edit</span><span>Publish</span></span><span class="ui-primary">Render video</span></div>
+            <div class="s-edit__body">
+              <div class="s-edit__chat">
+                <p class="s-edit__h">Change anything by asking</p>
+                <p class="bubble bubble--you">Make the market part shorter</p>
+                <p class="bubble bubble--claude" data-after>The market went from 48 s to 30 s. I kept the peach stall and the song.</p>
+                <div class="s-edit__ask"><span data-type="Is the start strong enough?">Is the start strong enough?</span><i class="caret" aria-hidden="true"></i><span class="s-edit__send" aria-hidden="true"></span></div>
+              </div>
+              <div class="s-edit__view">
+                <div class="s-edit__video">
+                  <img src="images/tram.jpg" alt="">
+                  <span class="tag-place">Alfama, Lisbon</span>
+                  <span class="speech">The tram is coming!</span>
+                </div>
+                <div class="s-edit__ctrl"><span class="ui-play" aria-hidden="true"></span><span>1:48 / 6:12</span></div>
+              </div>
+              <div class="s-edit__tl">
+                <div class="tl-ruler"><span>0:00</span><span>1:00</span><span>2:00</span><span>3:00</span><span>4:00</span><span>5:00</span><span>6:00</span></div>
+                <div class="tl-chapters">
+                  <span class="ch ch1" style="--w:9">Hook</span><span class="ch ch2" style="--w:20">Arriving</span><span class="ch ch3" style="--w:24">Tram 28</span><span class="ch ch4 ch--shrink" style="--w:16">Market morning</span><span class="ch ch5" style="--w:31">At the sea</span>
+                </div>
+                <div class="tl-clips">
+                  <img src="images/beach-dusk.jpg" alt=""><img src="images/metro-steps.jpg" alt=""><img src="images/metro-train.jpg" alt=""><img src="images/tram.jpg" alt=""><img src="images/alley.jpg" alt=""><img src="images/tram.jpg" alt=""><img src="images/market.jpg" alt=""><img src="images/market.jpg" alt=""><img src="images/sea-wall.jpg" alt=""><img src="images/estuary.jpg" alt=""><img src="images/beach-dusk.jpg" alt=""><img src="images/estuary.jpg" alt="">
+                </div>
+                <div class="tl-wave" aria-hidden="true"></div>
+                <span class="tl-head" aria-hidden="true"></span>
+              </div>
+            </div>
+            <span class="cursor cursor--claude" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 1l11 6-5 1.5L6 14z"/></svg><b>Claude</b></span>
+          </div>
+
+          <!-- Screen 4: Publish -->
+          <div class="screen s-pub" id="sc-4" role="tabpanel" aria-labelledby="tab-4" data-screen="3">
+            <div class="app-bar"><span class="app-logo" aria-hidden="true"></span><b>lisbon-weekend</b><span class="app-tabs"><span>Edit</span><span class="on">Publish</span></span></div>
+            <div class="s-pub__body">
+              <div class="s-pub__main">
+                <div class="s-pub__video"><img src="images/estuary.jpg" alt=""><span class="s-pub__len">6:12</span></div>
+                <p class="s-pub__label">YouTube title</p>
+                <p class="s-pub__title" data-type="[VLOG] A long weekend in Lisbon | Tram 28, the market and the sea">[VLOG] A long weekend in Lisbon | Tram 28, the market and the sea</p>
+                <p class="s-pub__label">Thumbnails</p>
+                <div class="s-pub__thumbs">
+                  <span class="thumb on"><img src="images/tram.jpg" alt=""><b>Lisbon in 3 days</b></span>
+                  <span class="thumb"><img src="images/beach-dusk.jpg" alt=""><b>We found the sea</b></span>
+                  <span class="thumb"><img src="images/market.jpg" alt=""><b>Peaches!</b></span>
+                </div>
+              </div>
+              <div class="s-pub__side">
+                <p class="s-pub__h">Upload</p>
+                <p class="s-pub__dim">The video, the description and the thumbnail go up as a private video.</p>
+                <span class="ui-primary ui-primary--wide">Upload as a private video</span>
+                <p class="s-pub__h">Shorts</p>
+                <div class="s-pub__shorts"><img src="images/tram.jpg" alt=""><img src="images/alley.jpg" alt=""></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="stage__bar">
+        <div class="stage__tabs" role="tablist" aria-label="How Vlog Studio makes a vlog">
+        <button class="stage__tab" role="tab" id="tab-1" aria-controls="sc-1" aria-selected="true"><span>Drop your clips</span><i aria-hidden="true"></i></button>
+        <button class="stage__tab" role="tab" id="tab-2" aria-controls="sc-2" aria-selected="false" tabindex="-1"><span>Claude makes the cut</span><i aria-hidden="true"></i></button>
+        <button class="stage__tab" role="tab" id="tab-3" aria-controls="sc-3" aria-selected="false" tabindex="-1"><span>Ask for changes</span><i aria-hidden="true"></i></button>
+        <button class="stage__tab" role="tab" id="tab-4" aria-controls="sc-4" aria-selected="false" tabindex="-1"><span>Publish</span><i aria-hidden="true"></i></button>
+      </div>
+        <button class="stage__pause" type="button" data-stage-pause aria-label="Pause the walkthrough">Pause</button>
+      </div>
+      <figcaption class="visually-hidden">A sample vlog made from free photographs, shown in the Vlog Studio app.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 2. The real numbers, set in type -->
+<section class="facts" aria-labelledby="facts-h">
+  <div class="container">
+    <h2 class="facts__h" id="facts-h">One month of phone clips, edited by Vlog Studio</h2>
+    <dl class="facts__row">
+      <div><dt>clips in</dt><dd><b class="num">135</b></dd></div>
+      <div><dt>vlog out</dt><dd><b class="num">8:51</b></dd></div>
+      <div><dt>it took by hand before</dt><dd><b class="num">3 days</b></dd></div>
+    </dl>
+    <p class="facts__note">A real May 2025 family recap, made with Vlog Studio.</p>
+  </div>
+</section>
+
+<!-- 3. Three feature rows, the picture on alternate sides -->
+<section class="rows" id="features" aria-label="What it does">
+  <article class="row container">
+    <div class="row__text">
+      <h2>It watches every clip before it cuts</h2>
+      <p>Whisper turns the talking into captions. Claude notes what happens in each clip and finds its best moment.</p>
+    </div>
+    <div class="row__pic panel">
+      <ul class="cliplist" aria-label="Clip notes, sample">
+        <li><img src="images/metro-train.jpg" alt=""><div><b>C05</b><span>The metro pulls in.</span></div><em>0:03</em></li>
+        <li><img src="images/alley.jpg" alt=""><div><b>C14</b><span>A quiet alley, warm light.</span></div><em>0:06</em></li>
+        <li><img src="images/sea-wall.jpg" alt=""><div><b>C37</b><span>The sea wall, grey sky.</span></div><em>0:10</em></li>
+      </ul>
+      <div class="prompt"><span data-type="Find the part where the tram bell rings">Find the part where the tram bell rings</span><i class="caret" aria-hidden="true"></i></div>
+    </div>
+  </article>
+
+  <article class="row row--flip container">
+    <div class="row__text">
+      <h2>Change the cut by asking</h2>
+      <p>Say “make it a minute shorter” and the timeline changes. Review the cut finds slow parts and repeated shots before you render. Undo takes any change back.</p>
+    </div>
+    <div class="row__pic panel">
+      <div class="mini-tl" aria-hidden="true">
+        <span class="ch ch1" style="--w:10"></span><span class="ch ch2" style="--w:22"></span><span class="ch ch3" style="--w:26"></span><span class="ch ch4" style="--w:14"></span><span class="ch ch5" style="--w:28"></span>
+      </div>
+      <div class="chips"><span>Make it about 1 minute shorter</span><span>Make the captions funnier</span><span>Is the start strong enough?</span></div>
+      <div class="prompt"><span data-type="Cut the pauses in the tram part">Cut the pauses in the tram part</span><i class="caret" aria-hidden="true"></i></div>
+    </div>
+  </article>
+
+  <article class="row container">
+    <div class="row__text">
+      <h2>Captions, music and sound come with it</h2>
+      <p>Place tags, speech boxes and little reaction pops go on the picture. Each chapter gets its own music track, and sound effects land on the moments.</p>
+    </div>
+    <div class="row__pic panel panel--photo">
+      <div class="frame">
+        <img src="images/beach-dusk.jpg" alt="Two people walking on a wet beach at dusk, with a place tag and a caption on the picture">
+        <span class="tag-place">The beach, day 3</span>
+        <span class="speech">It’s so cold!</span>
+        <span class="pop">brrr</span>
+      </div>
+      <div class="lanes" aria-hidden="true">
+        <span class="lane lane--music">Chapter 4 music</span><span class="lane lane--sfx">waves</span><span class="lane lane--sfx">pop</span>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- 4. Bento: what comes after the cut -->
+<section class="bento-sec" aria-labelledby="bento-h">
+  <div class="container">
+    <h2 id="bento-h" class="sec-h">Then it gets the upload ready</h2>
+    <div class="bento">
+      <article class="tile tile--shorts">
+        <div class="tile__text"><h3>Shorts from the same clips</h3><p>Vertical cuts with their own captions.</p></div>
+        <div class="shorts" aria-hidden="true">
+          <span><img src="images/tram.jpg" alt=""><b>Tram 28</b></span>
+          <span><img src="images/alley.jpg" alt=""><b>Lost in Alfama</b></span>
+          <span><img src="images/metro-steps.jpg" alt=""><b>First metro</b></span>
+        </div>
+      </article>
+      <article class="tile tile--faces">
+        <div class="tile__text"><h3>Stranger faces blurred</h3><p>Mark each person family, keep or blur.</p></div>
+        <div class="faces">
+          <img src="images/market.jpg" alt="A busy market stall, with two shoppers' faces blurred">
+          <span class="blur" style="--x:58%;--y:30%" aria-hidden="true"></span>
+          <span class="blur" style="--x:75%;--y:27%" aria-hidden="true"></span>
+        </div>
+      </article>
+      <article class="tile tile--title">
+        <div class="tile__text"><h3>Title, description and tags</h3><p>Written in your channel’s voice.</p></div>
+        <div class="titlecard" aria-hidden="true">
+          <span class="ui-label">YouTube title 61 / 100</span>
+          <span class="ui-field">A long weekend in Lisbon | Tram 28, the market and the sea</span>
+        </div>
+      </article>
+      <article class="tile tile--style">
+        <div class="tile__text"><h3>Your channel’s style</h3><p>A preset, or one learned from a channel you like.</p></div>
+        <ul class="presets" aria-label="Edit presets">
+          <li>Family vlog</li><li>Travel vlog</li><li>Calm vlog</li><li>Monthly recap</li><li>Tutorial</li><li>Informative</li>
+        </ul>
+      </article>
+      <article class="tile tile--export">
+        <div class="tile__text"><h3>Finish it in your own editor</h3><p>A timeline and subtitles for DaVinci Resolve or CapCut.</p></div>
+        <ul class="files" aria-label="Exported files, sample">
+          <li>vlog.fcpxml</li><li>vlog.edl</li><li>vlog_captions.srt</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Kinds of vlog, with photographs -->
+<section class="kinds" aria-labelledby="kinds-h">
+  <div class="container">
+    <h2 id="kinds-h" class="sec-h sec-h--center">Made for the clips already on your phone</h2>
+    <ul class="kinds__grid">
+      <li><figure><img src="images/father-son.jpg" alt="A father playing guitar beside his small son on a doorstep" loading="lazy" width="1280" height="854"></figure><h3>Family vlogs</h3><p>Small moments, in order.</p></li>
+      <li><figure><img src="images/tram.jpg" alt="A yellow tram climbing a cobbled street in Lisbon" loading="lazy" width="1280" height="1918"></figure><h3>Trips</h3><p>A place tag on every stop.</p></li>
+      <li><figure><img src="images/kite.jpg" alt="A boy holding a homemade kite against a blue sky" loading="lazy" width="1280" height="962"></figure><h3>Monthly recaps</h3><p>A month in 8 to 10 minutes.</p></li>
+      <li><figure><img src="images/kneading.jpg" alt="Hands kneading bread dough on a floured table" loading="lazy" width="1280" height="855"></figure><h3>How-to videos</h3><p>A tighter pace.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6. What runs where -->
+<section class="where" id="where" aria-labelledby="where-h">
+  <div class="container">
+    <div class="where__head">
+      <h2 id="where-h" class="sec-h">Your videos stay on your Mac</h2>
+      <p>Video and sound stay on the Mac. Frames and captions reach Claude through our server, which keeps nothing.</p>
+    </div>
+    <ul class="runs">
+      <li class="run">
+        <span class="run__where">Your Mac</span>
+        <h3>Whisper</h3><p>Speech to captions.</p>
+        <div class="viz viz--wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>“Look, the tram!”</span></div>
+      </li>
+      <li class="run">
+        <span class="run__where run__where--ai">Claude Haiku</span>
+        <h3>Clip notes</h3><p>A note for each clip.</p>
+        <div class="viz viz--strip" aria-hidden="true"><img src="images/tram.jpg" alt=""><img src="images/alley.jpg" alt=""><img src="images/metro-train.jpg" alt=""><img src="images/market.jpg" alt=""></div>
+      </li>
+      <li class="run">
+        <span class="run__where run__where--ai">Claude Sonnet</span>
+        <h3>Story and cut</h3><p>Chapters, then the cut.</p>
+        <div class="viz viz--story" aria-hidden="true"><span class="ch ch1" style="--w:14"></span><span class="ch ch2" style="--w:26"></span><span class="ch ch3" style="--w:22"></span><span class="ch ch5" style="--w:38"></span></div>
+      </li>
+      <li class="run">
+        <span class="run__where">Your Mac</span>
+        <h3>ffmpeg</h3><p>Renders the video.</p>
+        <div class="viz viz--render" aria-hidden="true"><span class="viz__bar"><i></i></span><span>lisbon-weekend.mp4</span></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7. Price, then the way in -->
+<section class="price" id="price" aria-labelledby="price-h">
+  <div class="container">
+    <h2 id="price-h" class="sec-h sec-h--center">Pay with credits. The first 100 are free.</h2>
+    <ul class="plans">
+      <li class="plan">
+        <h3>100 credits</h3>
+        <p class="plan__price"><b>Free</b>about 1 vlog</p>
+        <a class="btn btn--quiet btn--block" href="#start">Start free</a>
+      </li>
+      <li class="plan">
+        <h3>500 credits</h3>
+        <p class="plan__price"><b>$25</b>about 5 vlogs</p>
+        <a class="btn btn--quiet btn--block" href="#price" data-link="pack5">Buy 500</a>
+      </li>
+      <li class="plan plan--main">
+        <h3>1,200 credits</h3>
+        <p class="plan__price"><b>$55</b>about 12 vlogs</p>
+        <a class="btn btn--block" href="#price" data-link="pack12">Buy 1,200</a>
+      </li>
+      <li class="plan">
+        <h3>3,000 credits</h3>
+        <p class="plan__price"><b>$129</b>about 30 vlogs</p>
+        <a class="btn btn--quiet btn--block" href="#price" data-link="pack30">Buy 3,000</a>
+      </li>
+    </ul>
+    <ul class="costs" aria-label="What credits buy">
+      <li><span>Make a vlog</span><b>about 100</b></li>
+      <li><span>A change in the chat</span><b>1 to 5</b></li>
+      <li><span>Review the cut</span><b>20</b></li>
+      <li><span>Make it again</span><b>80</b></li>
+    </ul>
+    <p class="plans__note">No subscription. Credits never expire, and the app shows the cost before it spends them.</p>
+    <p class="plans__status" aria-live="polite"></p>
+
+    <div class="start" id="start">
+      <div class="start__text">
+        <h2 class="sec-h">Make your first vlog tonight</h2>
+        <p>For a Mac, best on Apple Silicon, with about 3 GB free.</p>
+      </div>
+      <div class="start__do">
+        <ol class="steps">
+          <li><span class="steps__n">1</span><span>Download Vlog Studio and open it.</span></li>
+          <li><span class="steps__n">2</span><span>Enter your email to get 100 free credits.</span></li>
+          <li><span class="steps__n">3</span><span>Drop in your clips and click Make my vlog.</span></li>
+        </ol>
+        <a class="btn" href="#start" data-link="download">Download for Mac</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <div class="foot__top">
+      <p class="foot__mark">Vlog Studio</p>
+      <nav class="foot__cols" aria-label="Footer">
+        <div><h3>Product</h3><a href="#how">How it works</a><a href="#features">Features</a><a href="#price">Price</a></div>
+      </nav>
+    </div>
+    <p class="foot__credits">Photos from Wikimedia Commons, under CC0, CC BY and CC BY-SA licenses: <a href="https://commons.wikimedia.org/wiki/File:Jules_and_Gabriel_at_the_Metro_entrance,_Alameda_Dom_Afonso_Henriques,_Lisbon,_Portugal_julesvernex2.jpg">Jules Verne Times Two</a>, <a href="https://commons.wikimedia.org/wiki/File:2025-08-06,_Lisbon_Metro_train_waiting_at_Santa_Apol%C3%B3nia.jpg">Patrycja Rosa</a>, <a href="https://commons.wikimedia.org/wiki/File:Tram_28_at_Largo_de_Santa_Luzia_in_Lisbon,_20250606_1958_0419.jpg">Jakub Hałun</a>, <a href="https://commons.wikimedia.org/wiki/File:Alley_in_Gamla_Stan,_Stockholm.jpg">OleNeitzel</a>, <a href="https://commons.wikimedia.org/wiki/File:Family_walking_at_the_evening,_cox%27s_bazar_.jpg">Ferdous</a>, <a href="https://commons.wikimedia.org/wiki/File:Matin_ensoleill%C3%A9_au_march%C3%A9_de_la_Terrasse.jpg">Touam (Hervé Agnoux)</a>, <a href="https://commons.wikimedia.org/wiki/File:Father_%26_Son_Sharing_Music_Skills.jpg">K15photos</a>, <a href="https://commons.wikimedia.org/wiki/File:Child_playing_with_a_kite.jpg">Wilfredor</a>, <a href="https://commons.wikimedia.org/wiki/File:Baker_woman%27s_hands_kneading_bread_dough.jpg">Shixart1985</a>, <a href="https://commons.wikimedia.org/wiki/File:Conwy_Estuary_at_dusk_-_geograph.org.uk_-_4556293.jpg">Matt Harrop</a>, <a href="https://commons.wikimedia.org/wiki/File:Woman_sitting_near_the_Cais_das_Colunas_and_using_her_smartphone,_Pra%C3%A7a_do_Com%C3%A9rcio,_Lisbon,_Portugal_julesvernex2.jpg">Jules Verne Times Two</a>.</p>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+</body>
+</html>
