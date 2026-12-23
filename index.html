@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vlog Studio: a vlog editor for full camera rolls</title>
 <meta name="description" content="Drop in your phone clips. Claude edits the vlog on your Mac, and you change it by asking. Your first vlog is free.">
-<link rel="stylesheet" href="site.css?v=20261222d">
+<link rel="stylesheet" href="site.css?v=20261223a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='7' fill='%23f0a955'/%3E%3Cpath d='M9 7.5v9l7.5-4.5z' fill='%2326180a'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -229,14 +229,10 @@
       <h2>It watches every clip before it cuts</h2>
       <p>Whisper turns the talking into captions. Claude notes what happens in each clip and finds its best moment.</p>
     </div>
-    <div class="row__pic panel">
-      <ul class="cliplist" aria-label="Clip notes, sample">
-        <li><img src="images/metro-train.jpg" alt=""><div><b>C05</b><span>The metro pulls in.</span></div><em>0:03</em></li>
-        <li><img src="images/alley.jpg" alt=""><div><b>C14</b><span>A quiet alley, warm light.</span></div><em>0:06</em></li>
-        <li><img src="images/sea-wall.jpg" alt=""><div><b>C37</b><span>The sea wall, grey sky.</span></div><em>0:10</em></li>
-      </ul>
-      <div class="prompt"><span data-type="Find the part where the tram bell rings">Find the part where the tram bell rings</span><i class="caret" aria-hidden="true"></i></div>
-    </div>
+    <figure class="row__pic shot" data-loops>
+      <video data-loop controls muted loop playsinline preload="none" poster="images/row-watch.jpg" width="1280" height="960" src="videos/row-watch.mp4" aria-label="The app at work: 30 clips light up as Claude looks at them, then a search for coffee opens a clip with its note and its best moments"></video>
+      <figcaption class="shot__foot"><span>The real app. Watching is sped up.</span><button class="stage__pause" type="button" data-loops-pause aria-label="Pause the video">Pause</button></figcaption>
+    </figure>
   </article>
 
   <article class="row row--flip container">
@@ -244,31 +240,28 @@
       <h2>Change the cut by asking</h2>
       <p>Say “make it a minute shorter” and the timeline changes. Review the cut finds slow parts and repeated shots before you render. Undo takes any change back.</p>
     </div>
-    <div class="row__pic panel">
-      <div class="mini-tl" aria-hidden="true">
-        <span class="ch ch1" style="--w:10"></span><span class="ch ch2" style="--w:22"></span><span class="ch ch3" style="--w:26"></span><span class="ch ch4" style="--w:14"></span><span class="ch ch5" style="--w:28"></span>
-      </div>
-      <div class="chips"><span>Make it about 1 minute shorter</span><span>Make the captions funnier</span><span>Is the start strong enough?</span></div>
-      <div class="prompt"><span data-type="Cut the pauses in the tram part">Cut the pauses in the tram part</span><i class="caret" aria-hidden="true"></i></div>
-    </div>
+    <figure class="row__pic shot" data-loops>
+      <video data-loop controls muted loop playsinline preload="none" poster="images/row-ask.jpg" width="1280" height="960" src="videos/row-ask.mp4" aria-label="The Edit page: the request “Make it 15 seconds shorter, but keep the coffee” changes seven shots on the timeline, then Undo brings them back"></video>
+      <figcaption class="shot__foot"><span>The real app. The wait for Claude is cut.</span><button class="stage__pause" type="button" data-loops-pause aria-label="Pause the video">Pause</button></figcaption>
+    </figure>
   </article>
 
   <article class="row container">
     <div class="row__text">
       <h2>Captions, music and sound come with it</h2>
-      <p>Place tags, speech boxes and little reaction pops go on the picture. Each chapter gets its own music track, and sound effects land on the moments.</p>
+      <p>Captions, place tags and little reaction pops go on the picture. Each chapter gets its own music track, and sound effects land on the moments.</p>
     </div>
-    <div class="row__pic panel panel--photo">
-      <div class="frame">
-        <img src="images/beach-dusk.jpg" alt="Two people walking on a wet beach at dusk, with a place tag and a caption on the picture">
-        <span class="tag-place">The beach, day 3</span>
-        <span class="speech">It’s so cold!</span>
-        <span class="pop">brrr</span>
+    <figure class="row__pic shot" data-loops>
+      <div class="film__frame shot__film">
+        <video data-loop controls muted loop playsinline preload="none" poster="images/row-sound.jpg" width="1280" height="720" src="videos/row-sound.mp4" data-full="videos/row-sound.mp4" aria-label="Moments of a camping vlog with place tags, captions and reaction pops, and a new music track in each chapter"></video>
       </div>
-      <div class="lanes" aria-hidden="true">
-        <span class="lane lane--music">Chapter 4 music</span><span class="lane lane--sfx">waves</span><span class="lane lane--sfx">pop</span>
+      <div class="track" data-track aria-hidden="true">
+        <div class="track__music"><span class="ch3" style="--w:4.03">♪ Carefree</span><span class="ch4" style="--w:7.17">♪ Morning</span><span class="ch5" style="--w:8.3">♪ Eternal Hope</span></div>
+        <div class="track__sfx"><span style="--at:10%">boing</span><span style="--at:25.5%">pop</span><span style="--at:50%">sparkle</span><span style="--at:75%">tada</span></div>
+        <i></i>
       </div>
-    </div>
+      <figcaption class="shot__foot"><button class="btn btn--small" type="button" data-film-full><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Play with sound</button><button class="stage__pause" type="button" data-loops-pause aria-label="Pause the video">Pause</button></figcaption>
+    </figure>
   </article>
 </section>
 
@@ -288,9 +281,13 @@
       <article class="tile tile--faces">
         <div class="tile__text"><h3>Stranger faces blurred</h3><p>Mark each person family, keep or blur.</p></div>
         <div class="faces">
-          <img src="images/market.jpg" alt="A busy market stall, with four people's faces blurred">
-          <span class="blur" style="--x:16.6%;--y:40.5%" aria-hidden="true"></span><span class="blur" style="--x:28.6%;--y:39.5%" aria-hidden="true"></span>
-          <span class="blur" style="--x:56%;--y:37%" aria-hidden="true"></span><span class="blur" style="--x:79%;--y:39%" aria-hidden="true"></span>
+          <img src="images/market.jpg" alt="A busy market stall, with every face blurred">
+          <span class="blur" style="--x:16.2%;--y:42.7%;--w:4.6%" aria-hidden="true"></span><span class="blur" style="--x:28.5%;--y:40.6%;--w:5.1%" aria-hidden="true"></span>
+          <span class="blur" style="--x:55.9%;--y:37.7%;--w:4.0%" aria-hidden="true"></span><span class="blur" style="--x:61.7%;--y:39.0%;--w:3.1%" aria-hidden="true"></span>
+          <span class="blur" style="--x:70.2%;--y:38.1%;--w:3.8%" aria-hidden="true"></span><span class="blur" style="--x:79.0%;--y:39.8%;--w:4.0%" aria-hidden="true"></span>
+          <span class="blur" style="--x:92.3%;--y:34.7%;--w:2.6%" aria-hidden="true"></span><span class="blur" style="--x:90.9%;--y:31.2%;--w:1.9%" aria-hidden="true"></span>
+          <span class="blur" style="--x:51.6%;--y:36.2%;--w:1.9%" aria-hidden="true"></span><span class="blur" style="--x:76.6%;--y:36.0%;--w:1.9%" aria-hidden="true"></span>
+          <span class="blur" style="--x:9.2%;--y:37.3%;--w:3.2%" aria-hidden="true"></span>
         </div>
       </article>
       <article class="tile tile--title">
@@ -424,12 +421,12 @@
     </div>
     <details class="foot__more">
     <summary>Photo, clip and music credits</summary>
-    <p class="foot__credits">Photos from Wikimedia Commons, under CC0, CC BY and CC BY-SA licenses: <a href="https://commons.wikimedia.org/wiki/File:Jules_and_Gabriel_at_the_Metro_entrance,_Alameda_Dom_Afonso_Henriques,_Lisbon,_Portugal_julesvernex2.jpg">Jules Verne Times Two</a>, <a href="https://commons.wikimedia.org/wiki/File:2025-08-06,_Lisbon_Metro_train_waiting_at_Santa_Apol%C3%B3nia.jpg">Patrycja Rosa</a>, <a href="https://commons.wikimedia.org/wiki/File:Tram_28_at_Largo_de_Santa_Luzia_in_Lisbon,_20250606_1958_0419.jpg">Jakub Hałun</a>, <a href="https://commons.wikimedia.org/wiki/File:Alley_in_Gamla_Stan,_Stockholm.jpg">OleNeitzel</a>, <a href="https://commons.wikimedia.org/wiki/File:Family_walking_at_the_evening,_cox%27s_bazar_.jpg">Ferdous</a>, <a href="https://commons.wikimedia.org/wiki/File:Matin_ensoleill%C3%A9_au_march%C3%A9_de_la_Terrasse.jpg">Touam (Hervé Agnoux)</a>, <a href="https://commons.wikimedia.org/wiki/File:Father_%26_Son_Sharing_Music_Skills.jpg">K15photos</a>, <a href="https://commons.wikimedia.org/wiki/File:Child_playing_with_a_kite.jpg">Wilfredor</a>, <a href="https://commons.wikimedia.org/wiki/File:Baker_woman%27s_hands_kneading_bread_dough.jpg">Shixart1985</a>, <a href="https://commons.wikimedia.org/wiki/File:Conwy_Estuary_at_dusk_-_geograph.org.uk_-_4556293.jpg">Matt Harrop</a>, <a href="https://commons.wikimedia.org/wiki/File:Woman_sitting_near_the_Cais_das_Colunas_and_using_her_smartphone,_Pra%C3%A7a_do_Com%C3%A9rcio,_Lisbon,_Portugal_julesvernex2.jpg">Jules Verne Times Two</a>.</p>
-    <p class="foot__credits foot__credits--more">Camping clips from <a href="https://mixkit.co/">Mixkit</a>. Music in the full vlog: “Morning”, “Life of Riley”, “Windswept” and “Clear Air” by Kevin MacLeod (<a href="https://incompetech.com/">incompetech.com</a>), under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cut to length.</p>
+    <p class="foot__credits">Photos from Wikimedia Commons, under CC0, CC BY and CC BY-SA licenses: <a href="https://commons.wikimedia.org/wiki/File:Jules_and_Gabriel_at_the_Metro_entrance,_Alameda_Dom_Afonso_Henriques,_Lisbon,_Portugal_julesvernex2.jpg">Jules Verne Times Two</a>, <a href="https://commons.wikimedia.org/wiki/File:2025-08-06,_Lisbon_Metro_train_waiting_at_Santa_Apol%C3%B3nia.jpg">Patrycja Rosa</a>, <a href="https://commons.wikimedia.org/wiki/File:Tram_28_at_Largo_de_Santa_Luzia_in_Lisbon,_20250606_1958_0419.jpg">Jakub Hałun</a>, <a href="https://commons.wikimedia.org/wiki/File:Alley_in_Gamla_Stan,_Stockholm.jpg">OleNeitzel</a>, <a href="https://commons.wikimedia.org/wiki/File:Matin_ensoleill%C3%A9_au_march%C3%A9_de_la_Terrasse.jpg">Touam (Hervé Agnoux)</a>, <a href="https://commons.wikimedia.org/wiki/File:Father_%26_Son_Sharing_Music_Skills.jpg">K15photos</a>, <a href="https://commons.wikimedia.org/wiki/File:Child_playing_with_a_kite.jpg">Wilfredor</a>, <a href="https://commons.wikimedia.org/wiki/File:Baker_woman%27s_hands_kneading_bread_dough.jpg">Shixart1985</a>, <a href="https://commons.wikimedia.org/wiki/File:Conwy_Estuary_at_dusk_-_geograph.org.uk_-_4556293.jpg">Matt Harrop</a>.</p>
+    <p class="foot__credits foot__credits--more">Camping clips from <a href="https://mixkit.co/">Mixkit</a>. Music: “Morning”, “Life of Riley”, “Windswept”, “Clear Air”, “Carefree” and “Eternal Hope” by Kevin MacLeod (<a href="https://incompetech.com/">incompetech.com</a>), under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cut to length.</p>
     </details>
   </div>
 </footer>
 
-<script src="site.js?v=20261222d" defer></script>
+<script src="site.js?v=20261223a" defer></script>
 </body>
 </html>

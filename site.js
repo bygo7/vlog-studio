@@ -114,17 +114,36 @@
     if (full) full.addEventListener('click', () => {
       const [v] = vids;
       const loop = v.getAttribute('src');
-      v.closest('.film__frame').classList.add('is-full');
+      const box = v.closest('.shot') || v.closest('.film__frame');
+      box.classList.add('is-full');
       Object.assign(v, { controls: true, loop: false, muted: false, src: v.dataset.full });
       v.focus();
       v.play().catch(() => {});
       v.addEventListener('ended', () => {
-        v.closest('.film__frame').classList.remove('is-full');
+        box.classList.remove('is-full');
         Object.assign(v, { controls: false, loop: true, muted: true, src: loop });
         full.focus({ preventScroll: true });
         run(v);
       }, { once: true });
     });
+  });
+
+  // The music and sound track under a video: the line follows the video, and what sounds now is bright.
+  document.querySelectorAll('[data-track]').forEach((track) => {
+    const v = track.closest('[data-loops]').querySelector('video');
+    const music = [...track.querySelectorAll('.track__music span')], sfx = [...track.querySelectorAll('.track__sfx span')];
+    const part = (e) => parseFloat(e.style.getPropertyValue('--w'));
+    const all = music.reduce((a, e) => a + part(e), 0);
+    const draw = () => {
+      const p = v.duration ? v.currentTime / v.duration : 0;
+      track.style.setProperty('--p', p);
+      let from = 0;
+      music.forEach((e) => { const to = from + part(e) / all; e.classList.toggle('is-on', p >= from && p < to); from = to; });
+      sfx.forEach((e) => { const at = parseFloat(e.style.getPropertyValue('--at')) / 100; e.classList.toggle('is-on', p >= at && p < at + 0.07); });
+      if (!v.paused) requestAnimationFrame(draw);
+    };
+    ['play', 'seeked', 'loadedmetadata'].forEach((n) => v.addEventListener(n, draw));
+    draw();
   });
 
   // Feature rows and the runs: start their small animations and prompts when they come into view.
