@@ -192,7 +192,7 @@ html:not(.js) .stage__pause { display: none; }
 .bubble { padding: 0.7em 1em; border-radius: 1em; font-size: 1.05em; max-width: 90%; }
 .bubble--you { align-self: flex-end; background: var(--color-paper-3); }
 .bubble--claude { color: var(--color-ink-2); padding-left: 0; }
-.s-edit__chg { display: flex; align-items: center; gap: 0.6em; margin-top: 0.7em; padding: 0.6em 0.8em; border-radius: 0.7em; background: var(--color-paper-2); color: var(--color-ink); }
+.s-edit__chg { display: flex; align-items: center; gap: 0.6em; margin-top: 0.4em; padding: 0.6em 0.8em; border-radius: 0.7em; background: var(--color-paper-2); color: var(--color-ink); }
 .s-edit__chg i { display: grid; place-items: center; width: 1.2em; height: 1.2em; border-radius: 0.3em; background: var(--color-accent); flex: none; }
 .s-edit__chg i::after { content: ""; width: 0.55em; height: 0.28em; margin-top: -0.12em; border-left: 0.14em solid var(--color-accent-ink); border-bottom: 0.14em solid var(--color-accent-ink); transform: rotate(-45deg); }
 .js .is-on [data-after] { animation: rise var(--dur-long) var(--ease-out) 0.6s both; }
