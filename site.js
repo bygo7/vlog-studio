@@ -88,7 +88,7 @@
 
   // Shop and download links. Fill these in at launch: the Polar checkout link of each pack and the app download.
   // Until a link is set, its button says so instead of going nowhere.
-  const LINKS = { pack5: '', pack12: '', pack30: '', download: '' };
+  const LINKS = { pack1: '', pack5: '', pack12: '', pack30: '', download: '' };
   const status = document.querySelector('.plans__status');
   document.querySelectorAll('[data-link]').forEach((a) => {
     const url = LINKS[a.dataset.link];
