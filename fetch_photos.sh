@@ -1,6 +1,7 @@
 #!/bin/sh
-# Downloads the free Wikimedia Commons photographs the site's sample vlog uses into site/images/.
-# The photos stay out of git (no media in the repo). Credits are in index.html's footer.
+# Downloads the free Wikimedia Commons photographs into site/images/, and the camping vlog (made by
+# Vlog Studio from free Mixkit clips) from the live site into site/images/ and site/videos/.
+# Photos and videos stay out of git (no media in the repo). Credits are in index.html's footer.
 #   sh site/fetch_photos.sh
 cd "$(dirname "$0")" && mkdir -p images
 get() { [ -s "images/$1.jpg" ] || curl -sSfL -A "vlog-studio-site/1.0" -o "images/$1.jpg" "$2" || echo "could not download $1"; }
@@ -16,4 +17,13 @@ get kneading "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Baker_wo
 get cargo-bike "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Christiania_Winter_-_Cycling_in_Winter_in_Copenhagen_%283296897865%29.jpg/1280px-Christiania_Winter_-_Cycling_in_Winter_in_Copenhagen_%283296897865%29.jpg"
 get estuary "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Conwy_Estuary_at_dusk_-_geograph.org.uk_-_4556293.jpg/1280px-Conwy_Estuary_at_dusk_-_geograph.org.uk_-_4556293.jpg"
 get sea-wall "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Woman_sitting_near_the_Cais_das_Colunas_and_using_her_smartphone%2C_Pra%C3%A7a_do_Com%C3%A9rcio%2C_Lisbon%2C_Portugal_julesvernex2.jpg/1280px-Woman_sitting_near_the_Cais_das_Colunas_and_using_her_smartphone%2C_Pra%C3%A7a_do_Com%C3%A9rcio%2C_Lisbon%2C_Portugal_julesvernex2.jpg"
-echo "photos in $(pwd)/images"
+live="https://bygo7.github.io/vlog-studio"
+mkdir -p videos
+for f in images/film-poster.jpg images/style-vlog.jpg images/style-film.jpg images/style-funny.jpg \
+  images/camp-sheet.jpg images/camp-road.jpg images/camp-pole.jpg images/camp-tent.jpg images/camp-eggs.jpg images/camp-bread.jpg \
+  images/camp-pour.jpg images/camp-table.jpg images/camp-peak.jpg images/camp-trail.jpg images/camp-trees.jpg images/camp-selfie.jpg \
+  images/camp-dusk.jpg images/camp-view.jpg \
+  videos/camping-loop.mp4 videos/camping-full.mp4 videos/style-vlog.mp4 videos/style-film.mp4 videos/style-funny.mp4; do
+  [ -s "$f" ] || curl -sSfL -o "$f" "$live/$f" || echo "could not download $f"
+done
+echo "photos in $(pwd)/images, videos in $(pwd)/videos"

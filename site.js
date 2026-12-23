@@ -1,4 +1,4 @@
-// Vlog Studio site: the walkthrough stage, typed prompts, shop links and one reveal.
+// Vlog Studio site: the video loops, the walkthrough stage, typed prompts, shop links and one reveal.
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -81,10 +81,51 @@
     btn.addEventListener('click', () => { s.held = !s.held; sync(); });
     stage.addEventListener('focusin', (e) => { if (!e.target.closest('[role="tab"], [data-stage-pause]')) { s.focus = true; sync(); } });
     stage.addEventListener('focusout', () => { s.focus = false; sync(); });
-    new IntersectionObserver(([e]) => { const was = s.seen; s.seen = e.isIntersecting; if (was === s.seen) return; if (s.seen) show(s.i); else schedule(); }, { threshold: 0.35 }).observe(stage);
+    new IntersectionObserver(([e]) => { const was = s.seen; s.seen = e.isIntersecting; if (was === s.seen) return; if (s.seen) show(s.i); else schedule(); }, { threshold: 0.25 }).observe(stage);
     show(0);
     if (s.held) btn.textContent = 'Play';
   }
+
+  // The muted loops: they play while they are on the screen. One button holds all loops of a group.
+  document.querySelectorAll('[data-loops]').forEach((group) => {
+    const vids = [...group.querySelectorAll('[data-loop]')];
+    const btn = group.querySelector('[data-loops-pause]');
+    const what = vids.length > 1 ? 'the videos' : 'the video';
+    const seen = new Set();
+    let held = reduce;
+    const run = (v) => {
+      if (v.controls) return;   // the full vlog, with sound: the person plays it
+      if (!held && seen.has(v)) v.play().catch(() => {}); else v.pause();
+    };
+    const sync = () => {
+      btn.textContent = held ? 'Play' : 'Pause';
+      btn.setAttribute('aria-label', `${held ? 'Play' : 'Pause'} ${what}`);
+      vids.forEach(run);
+    };
+    const look = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target);
+      run(e.target);
+    }), { threshold: 0.25 });
+    vids.forEach((v) => { v.controls = false; look.observe(v); });
+    btn.addEventListener('click', () => { held = !held; sync(); });
+    sync();
+
+    const full = group.querySelector('[data-film-full]');
+    if (full) full.addEventListener('click', () => {
+      const [v] = vids;
+      const loop = v.getAttribute('src');
+      v.closest('.film__frame').classList.add('is-full');
+      Object.assign(v, { controls: true, loop: false, muted: false, src: v.dataset.full });
+      v.focus();
+      v.play().catch(() => {});
+      v.addEventListener('ended', () => {
+        v.closest('.film__frame').classList.remove('is-full');
+        Object.assign(v, { controls: false, loop: true, muted: true, src: loop });
+        full.focus({ preventScroll: true });
+        run(v);
+      }, { once: true });
+    });
+  });
 
   // Feature rows and the runs: start their small animations and prompts when they come into view.
   const io = new IntersectionObserver((es) => es.forEach((e) => {
