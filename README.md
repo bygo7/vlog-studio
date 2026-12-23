@@ -13,4 +13,6 @@ The demo in the page is the Studio built in HTML, not a screenshot, because real
 
 The three videos in the feature rows were made on Dec 23, 2026. `row-watch.mp4` and `row-ask.mp4` are recordings of the real app with the camping clips. In the first, the part where Claude looks at the clips runs about 9 times faster, and in the second the wait for the answer is cut. `row-sound.mp4` is four parts of another vlog that the app made from the same clips. Its captions, pops and place tags are bigger than the app's normal sizes, so a phone can show them. The bar under it (`data-track` in `index.html`) has the times of its music and sound effects.
 
+The three Shorts (`short-tent.mp4`, `short-coffee.mp4`, `short-peak.mp4`) come from the same vlog. Claude chose the moments and wrote the titles and captions, and the app rendered them with the look "Full screen" of the Publish page. The page shows them smaller and without sound.
+
 When you change `site.css` or `site.js`, change the `?v=` number of both links in `index.html`. Then browsers load the new files together.

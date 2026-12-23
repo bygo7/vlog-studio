@@ -5,7 +5,6 @@
 #   sh site/fetch_photos.sh
 cd "$(dirname "$0")" && mkdir -p images
 get() { [ -s "images/$1.jpg" ] || curl -sSfL -A "vlog-studio-site/1.0" -o "images/$1.jpg" "$2" || echo "could not download $1"; }
-get metro-steps "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Jules_and_Gabriel_at_the_Metro_entrance%2C_Alameda_Dom_Afonso_Henriques%2C_Lisbon%2C_Portugal_julesvernex2.jpg/1280px-Jules_and_Gabriel_at_the_Metro_entrance%2C_Alameda_Dom_Afonso_Henriques%2C_Lisbon%2C_Portugal_julesvernex2.jpg"
 get metro-train "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/2025-08-06%2C_Lisbon_Metro_train_waiting_at_Santa_Apol%C3%B3nia.jpg/1280px-2025-08-06%2C_Lisbon_Metro_train_waiting_at_Santa_Apol%C3%B3nia.jpg"
 get tram "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Tram_28_at_Largo_de_Santa_Luzia_in_Lisbon%2C_20250606_1958_0419.jpg/1280px-Tram_28_at_Largo_de_Santa_Luzia_in_Lisbon%2C_20250606_1958_0419.jpg"
 get alley "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Alley_in_Gamla_Stan%2C_Stockholm.jpg/1280px-Alley_in_Gamla_Stan%2C_Stockholm.jpg"
@@ -20,9 +19,10 @@ mkdir -p videos
 for f in images/film-poster.jpg images/style-vlog.jpg images/style-film.jpg images/style-funny.jpg \
   images/camp-sheet.jpg images/camp-road.jpg images/camp-pole.jpg images/camp-tent.jpg images/camp-eggs.jpg images/camp-bread.jpg \
   images/camp-pour.jpg images/camp-table.jpg images/camp-peak.jpg images/camp-trail.jpg images/camp-trees.jpg images/camp-selfie.jpg \
-  images/camp-dusk.jpg images/camp-view.jpg images/row-watch.jpg images/row-ask.jpg images/row-sound.jpg \
+  images/camp-dusk.jpg images/camp-view.jpg images/row-watch.jpg images/row-ask.jpg images/row-sound.jpg images/short-tent.jpg images/short-coffee.jpg \
+  images/short-peak.jpg \
   videos/camping-loop.mp4 videos/camping-full.mp4 videos/style-vlog.mp4 videos/style-film.mp4 videos/style-funny.mp4 \
-  videos/row-watch.mp4 videos/row-ask.mp4 videos/row-sound.mp4; do
+  videos/row-watch.mp4 videos/row-ask.mp4 videos/row-sound.mp4 videos/short-tent.mp4 videos/short-coffee.mp4 videos/short-peak.mp4; do
   [ -s "$f" ] || curl -sSfL -o "$f" "$live/$f" || echo "could not download $f"
 done
 echo "photos in $(pwd)/images, videos in $(pwd)/videos"
