@@ -15,18 +15,18 @@
       i += 1;
       el.textContent = text.slice(0, i);
       if (i >= text.length) { clearInterval(el._t); setTimeout(() => box.classList.remove('is-typing'), 3000); }
-    }, 38);
+    }, 16);
   };
 
-  // The stage: four screens, auto-advancing, paused on hover, focus, off-screen or by the button.
+  // The stage: four screens, auto-advancing, paused on focus, off-screen or by the button.
   const stage = document.querySelector('[data-stage]');
   if (stage) {
     const tabs = [...stage.querySelectorAll('[role="tab"]')];
     const screens = [...stage.querySelectorAll('[data-screen]')];
     const btn = stage.querySelector('[data-stage-pause]');
-    const STEP = 7000;
+    const STEP = 3500;
     stage.style.setProperty('--step', STEP + 'ms');
-    const s = { i: 0, seen: false, hover: false, focus: false, held: reduce, timer: 0 };
+    const s = { i: 0, seen: false, focus: false, held: reduce, timer: 0 };
 
     const show = (i, moveFocus) => {
       s.i = (i + screens.length) % screens.length;
@@ -47,7 +47,7 @@
       if (moveFocus) tabs[s.i].focus();
       schedule();
     };
-    const running = () => s.seen && !s.hover && !s.focus && !s.held;
+    const running = () => s.seen && !s.focus && !s.held;
     const schedule = () => {
       clearTimeout(s.timer);
       stage.classList.toggle('is-running', running());
@@ -67,9 +67,6 @@
       });
     });
     btn.addEventListener('click', () => { s.held = !s.held; sync(); });
-    const frame = stage.querySelector('.stage__frame');
-    frame.addEventListener('pointerenter', () => { s.hover = true; sync(); });
-    frame.addEventListener('pointerleave', () => { s.hover = false; sync(); });
     stage.addEventListener('focusin', (e) => { if (!e.target.closest('[role="tab"], [data-stage-pause]')) { s.focus = true; sync(); } });
     stage.addEventListener('focusout', () => { s.focus = false; sync(); });
     new IntersectionObserver(([e]) => { const was = s.seen; s.seen = e.isIntersecting; if (was !== s.seen) sync(); }, { threshold: 0.35 }).observe(stage);
