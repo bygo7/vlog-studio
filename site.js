@@ -26,7 +26,21 @@
     const btn = stage.querySelector('[data-stage-pause]');
     const STEP = 3500;
     stage.style.setProperty('--step', STEP + 'ms');
-    const s = { i: 0, seen: false, focus: false, held: reduce, timer: 0 };
+    const s = { i: 0, seen: false, focus: false, held: reduce, p: 0, last: 0, raf: 0 };
+
+    // One clock moves the line under the tabs and changes the screen, so they always agree.
+    // s.p is how much of the current screen is over (0 to 1). Pause keeps it.
+    const draw = () => tabs.forEach((t, k) => {
+      const p = k < s.i ? 1 : k > s.i ? 0 : s.held && !s.p ? 1 : s.p;
+      t.querySelector('i').style.transform = `scaleX(${p})`;
+    });
+    const tick = (now) => {
+      s.p += Math.min(now - s.last, 100) / STEP;
+      s.last = now;
+      if (s.p >= 1) { show(s.i + 1); return; }
+      draw();
+      s.raf = requestAnimationFrame(tick);
+    };
 
     const show = (i, moveFocus) => {
       s.i = (i + screens.length) % screens.length;
@@ -41,22 +55,20 @@
         sc.inert = !on;
         if (on) sc.querySelectorAll('[data-type]').forEach(type);
       });
-      // restart the progress line on the selected tab
-      const bar = tabs[s.i].querySelector('i');
-      bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+      s.p = 0;
       if (moveFocus) tabs[s.i].focus();
       schedule();
     };
     const running = () => s.seen && !s.focus && !s.held;
     const schedule = () => {
-      clearTimeout(s.timer);
-      stage.classList.toggle('is-running', running());
-      if (running()) s.timer = setTimeout(() => show(s.i + 1), STEP);
+      cancelAnimationFrame(s.raf);
+      draw();
+      if (running()) { s.last = performance.now(); s.raf = requestAnimationFrame(tick); }
     };
     const sync = () => {
       btn.textContent = s.held ? 'Play' : 'Pause';
       btn.setAttribute('aria-label', s.held ? 'Play the walkthrough' : 'Pause the walkthrough');
-      if (running()) show(s.i); else schedule();
+      schedule();
     };
 
     tabs.forEach((t, k) => {
@@ -69,7 +81,7 @@
     btn.addEventListener('click', () => { s.held = !s.held; sync(); });
     stage.addEventListener('focusin', (e) => { if (!e.target.closest('[role="tab"], [data-stage-pause]')) { s.focus = true; sync(); } });
     stage.addEventListener('focusout', () => { s.focus = false; sync(); });
-    new IntersectionObserver(([e]) => { const was = s.seen; s.seen = e.isIntersecting; if (was !== s.seen) sync(); }, { threshold: 0.35 }).observe(stage);
+    new IntersectionObserver(([e]) => { const was = s.seen; s.seen = e.isIntersecting; if (was === s.seen) return; if (s.seen) show(s.i); else schedule(); }, { threshold: 0.35 }).observe(stage);
     show(0);
     if (s.held) btn.textContent = 'Play';
   }
