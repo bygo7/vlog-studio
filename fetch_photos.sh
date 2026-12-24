@@ -19,10 +19,10 @@ mkdir -p videos
 for f in images/film-poster.jpg images/style-vlog.jpg images/style-film.jpg images/style-funny.jpg \
   images/camp-sheet.jpg images/camp-road.jpg images/camp-pole.jpg images/camp-tent.jpg images/camp-eggs.jpg images/camp-bread.jpg \
   images/camp-pour.jpg images/camp-table.jpg images/camp-peak.jpg images/camp-trail.jpg images/camp-trees.jpg images/camp-selfie.jpg \
-  images/camp-dusk.jpg images/camp-view.jpg images/row-watch.jpg images/row-ask.jpg images/row-sound.jpg images/short-tent.jpg images/short-coffee.jpg \
+  images/camp-dusk.jpg images/camp-view.jpg images/row-watch.jpg images/row-photos.jpg images/row-ask.jpg images/row-sound.jpg images/short-tent.jpg images/short-coffee.jpg \
   images/short-peak.jpg \
   videos/camping-loop.mp4 videos/camping-full.mp4 videos/style-vlog.mp4 videos/style-film.mp4 videos/style-funny.mp4 \
-  videos/row-watch.mp4 videos/row-ask.mp4 videos/row-sound.mp4 videos/short-tent.mp4 videos/short-coffee.mp4 videos/short-peak.mp4; do
+  videos/row-watch.mp4 videos/row-photos.mp4 videos/row-ask.mp4 videos/row-sound.mp4 videos/short-tent.mp4 videos/short-coffee.mp4 videos/short-peak.mp4; do
   [ -s "$f" ] || curl -sSfL -o "$f" "$live/$f" || echo "could not download $f"
 done
 echo "photos in $(pwd)/images, videos in $(pwd)/videos"

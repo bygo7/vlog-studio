@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vlog Studio: a vlog editor for full camera rolls</title>
-<meta name="description" content="Drop in your phone clips. Claude edits the vlog on your Mac, and you change it by asking. Your first vlog is free.">
-<link rel="stylesheet" href="site.css?v=20261223b">
+<meta name="description" content="Drop in your phone clips and photos. Claude edits the vlog on your Mac, and you change it by asking. Your first vlog is free.">
+<link rel="stylesheet" href="site.css?v=20261223c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='7' fill='%23f0a955'/%3E%3Cpath d='M9 7.5v9l7.5-4.5z' fill='%2326180a'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -36,7 +36,7 @@
 <section class="hero" id="top">
   <div class="container hero__in">
     <h1 class="hero__head">A vlog editor for full camera rolls</h1>
-    <p class="hero__lede">Drop in your clips. Claude edits the vlog. Ask for changes.</p>
+    <p class="hero__lede"><span>Drop in your clips and photos.</span> <span>Claude edits the vlog. Ask for changes.</span></p>
     <div class="hero__actions">
       <a class="btn" href="#start">Make your first vlog free<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="textlink" href="#price">Then credit packs from $5</a>
@@ -85,7 +85,7 @@
                 <div class="s-drop__clips">
                   <img src="images/camp-road.jpg" alt=""><img src="images/camp-pole.jpg" alt=""><img src="images/camp-tent.jpg" alt=""><img src="images/camp-eggs.jpg" alt=""><img src="images/camp-table.jpg" alt=""><img src="images/camp-trail.jpg" alt=""><img src="images/camp-view.jpg" alt=""><span class="s-drop__count">30 clips</span>
                 </div>
-                <div class="s-drop__row"><span class="ui-ghost">＋ Add videos</span><span class="ui-ghost">＋ Add a folder</span><span class="ui-ai">Make my video · about 60 credits</span></div>
+                <div class="s-drop__row"><span class="ui-ghost">＋ Add files</span><span class="ui-ghost">＋ Add a folder</span><span class="ui-ghost">＋ From Photos</span><span class="ui-ai">Make my video · about 60 credits</span></div>
               </div>
             </div>
             <span class="cursor cursor--you" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 1l11 6-5 1.5L6 14z"/></svg><b>You</b></span>
@@ -178,7 +178,7 @@
 
       <div class="stage__bar">
         <div class="stage__tabs" role="tablist" aria-label="How Vlog Studio makes a vlog">
-        <button class="stage__tab" role="tab" id="tab-1" aria-controls="sc-1" aria-selected="true"><span>Drop your clips</span><i aria-hidden="true"></i></button>
+        <button class="stage__tab" role="tab" id="tab-1" aria-controls="sc-1" aria-selected="true"><span>Drop your clips and photos</span><i aria-hidden="true"></i></button>
         <button class="stage__tab" role="tab" id="tab-2" aria-controls="sc-2" aria-selected="false" tabindex="-1"><span>Claude makes the cut</span><i aria-hidden="true"></i></button>
         <button class="stage__tab" role="tab" id="tab-3" aria-controls="sc-3" aria-selected="false" tabindex="-1"><span>Ask for changes</span><i aria-hidden="true"></i></button>
         <button class="stage__tab" role="tab" id="tab-4" aria-controls="sc-4" aria-selected="false" tabindex="-1"><span>Publish</span><i aria-hidden="true"></i></button>
@@ -222,7 +222,7 @@
   </div>
 </section>
 
-<!-- 3. Three feature rows, the picture on alternate sides -->
+<!-- 3. Four feature rows, the picture on alternate sides -->
 <section class="rows" id="features" aria-label="What it does">
   <article class="row container">
     <div class="row__text">
@@ -237,6 +237,23 @@
 
   <article class="row row--flip container">
     <div class="row__text">
+      <h2>Your photos go in too</h2>
+      <p>Took ten shots of the same view? The best one goes in. A camera moves over each photo, and prints land on the beat of the music.</p>
+    </div>
+    <figure class="row__pic shot" data-loops>
+      <div class="film__frame shot__film">
+        <video data-loop controls muted loop playsinline preload="none" poster="images/row-photos.jpg" width="1280" height="720" src="videos/row-photos.mp4" aria-label="Parts of a camping vlog: a tent, three photo prints that land on each other, hikers, an upright photo as a print, a photo stop, and two photos of mountain lakes with a slow camera move"></video>
+      </div>
+      <div class="track" data-track aria-hidden="true">
+        <div class="track__music track__music--parts"><span class="ch3" style="--w:2.40">Clip</span><span class="ch2" style="--w:4.44">3 photos</span><span class="ch3" style="--w:2.40">Clip</span><span class="ch2" style="--w:2.80">Photo</span><span class="ch3" style="--w:2.40">Clip</span><span class="ch2" style="--w:3.00">Photo</span><span class="ch2" style="--w:3.20">Photo</span></div>
+        <i></i>
+      </div>
+      <figcaption class="shot__foot"><span>Made by the app from free stock clips and photos.</span><button class="stage__pause" type="button" data-loops-pause aria-label="Pause the video">Pause</button></figcaption>
+    </figure>
+  </article>
+
+  <article class="row container">
+    <div class="row__text">
       <h2>Change the cut by asking</h2>
       <p>Say “make it a minute shorter” and the timeline changes. Review the cut finds slow parts and repeated shots before you render. Undo takes any change back.</p>
     </div>
@@ -246,7 +263,7 @@
     </figure>
   </article>
 
-  <article class="row container">
+  <article class="row row--flip container">
     <div class="row__text">
       <h2>Captions, music and sound come with it</h2>
       <p>Captions, place tags and little reaction pops go on the picture. Each chapter gets its own music track, and sound effects land on the moments.</p>
@@ -311,7 +328,7 @@
 <!-- 5. Kinds of vlog, with photographs -->
 <section class="kinds" aria-labelledby="kinds-h">
   <div class="container">
-    <h2 id="kinds-h" class="sec-h sec-h--center">Made for the clips already on your phone</h2>
+    <h2 id="kinds-h" class="sec-h sec-h--center">Made for the clips and photos on your phone</h2>
     <ul class="kinds__grid">
       <li><figure><img src="images/father-son.jpg" alt="A father playing guitar beside his small son on a doorstep" loading="lazy" width="1280" height="854"></figure><h3>Family vlogs</h3><p>“Our Saturday at home, in order.”</p></li>
       <li><figure><img src="images/tram.jpg" alt="A yellow tram climbing a cobbled street in Lisbon" loading="lazy" width="1280" height="1918"></figure><h3>Trips</h3><p>“Three days in Lisbon, with place tags.”</p></li>
@@ -326,7 +343,7 @@
   <div class="container">
     <div class="where__head">
       <h2 id="where-h" class="sec-h">Your videos stay on your Mac</h2>
-      <p>Video and sound stay on the Mac. Frames and captions reach Claude through our server, which keeps nothing.</p>
+      <p>Video, sound and full-size photos never leave your Mac. Claude gets small copies of frames and photos, when and where they were taken, and the captions. Our server passes these on and keeps none of them.</p>
     </div>
     <ul class="runs">
       <li class="run">
@@ -336,7 +353,7 @@
       </li>
       <li class="run">
         <span class="run__where run__where--ai">Claude Haiku</span>
-        <h3>Clip notes</h3><p>A note for each clip.</p>
+        <h3>Clip and photo notes</h3><p>A note for each one.</p>
         <div class="viz viz--strip" aria-hidden="true"><img src="images/tram.jpg" alt=""><img src="images/alley.jpg" alt=""><img src="images/metro-train.jpg" alt=""><img src="images/market.jpg" alt=""></div>
       </li>
       <li class="run">
@@ -390,7 +407,7 @@
       <li><span>Make it again</span><b>50 to 75</b></li>
       <li><span>A change in the chat</span><b>1 to 5</b></li>
     </ul>
-    <p class="plans__note">You see the cost first. If a vlog or a change fails, its credits come back. No subscription, and credits never expire.</p>
+    <p class="plans__note">Ten photos add about 1 credit. You see the cost first. If a vlog or a change fails, its credits come back. No subscription, and credits never expire.</p>
     <p class="plans__status" aria-live="polite"></p>
 
     <div class="start" id="start">
@@ -402,7 +419,7 @@
         <ol class="steps">
           <li><span class="steps__n">1</span><span>Download Vlog Studio and open it.</span></li>
           <li><span class="steps__n">2</span><span>Get 100 free credits. Your first vlog uses at most 80.</span></li>
-          <li><span class="steps__n">3</span><span>Drop in your clips and click Make my video.</span></li>
+          <li><span class="steps__n">3</span><span>Drop in your clips and photos, then click Make my video.</span></li>
         </ol>
         <a class="btn" href="#start" data-link="download">Download for Mac</a>
       </div>
@@ -423,11 +440,11 @@
     <details class="foot__more">
     <summary>Photo, clip and music credits</summary>
     <p class="foot__credits">Photos from Wikimedia Commons, under CC0, CC BY and CC BY-SA licenses: <a href="https://commons.wikimedia.org/wiki/File:2025-08-06,_Lisbon_Metro_train_waiting_at_Santa_Apol%C3%B3nia.jpg">Patrycja Rosa</a>, <a href="https://commons.wikimedia.org/wiki/File:Tram_28_at_Largo_de_Santa_Luzia_in_Lisbon,_20250606_1958_0419.jpg">Jakub Hałun</a>, <a href="https://commons.wikimedia.org/wiki/File:Alley_in_Gamla_Stan,_Stockholm.jpg">OleNeitzel</a>, <a href="https://commons.wikimedia.org/wiki/File:Matin_ensoleill%C3%A9_au_march%C3%A9_de_la_Terrasse.jpg">Touam (Hervé Agnoux)</a>, <a href="https://commons.wikimedia.org/wiki/File:Father_%26_Son_Sharing_Music_Skills.jpg">K15photos</a>, <a href="https://commons.wikimedia.org/wiki/File:Child_playing_with_a_kite.jpg">Wilfredor</a>, <a href="https://commons.wikimedia.org/wiki/File:Baker_woman%27s_hands_kneading_bread_dough.jpg">Shixart1985</a>, <a href="https://commons.wikimedia.org/wiki/File:Conwy_Estuary_at_dusk_-_geograph.org.uk_-_4556293.jpg">Matt Harrop</a>.</p>
-    <p class="foot__credits foot__credits--more">Camping clips from <a href="https://mixkit.co/">Mixkit</a>. Music: “Morning”, “Life of Riley”, “Windswept”, “Clear Air”, “Carefree” and “Eternal Hope” by Kevin MacLeod (<a href="https://incompetech.com/">incompetech.com</a>), under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cut to length.</p>
+    <p class="foot__credits foot__credits--more">Camping clips from <a href="https://mixkit.co/">Mixkit</a>. Camping photos from Unsplash through Wikimedia Commons, under CC0: <a href="https://commons.wikimedia.org/wiki/File:White_and_yellow_camping_tent_in_the_middle_of_forest.jpg">Andrew Scofield</a>, <a href="https://commons.wikimedia.org/wiki/File:Some_Places_Make_You_Feel_Really_Small_(Unsplash).jpg">Teddy Kelley</a>, <a href="https://commons.wikimedia.org/wiki/File:Edge_of_the_world_(Unsplash).jpg">Tommy Lisbin</a>, <a href="https://commons.wikimedia.org/wiki/File:Person_hiking_on_trail_-_Lula_Lake_Land_Trust_(Unsplash).jpg">Chad Madden</a>, <a href="https://commons.wikimedia.org/wiki/File:Photographing_a_mountain_lake_(Unsplash).jpg">adrian (aows)</a> and <a href="https://commons.wikimedia.org/wiki/File:Half-frozen_mountain_lake_(Unsplash).jpg">Erik Ringsmuth</a>. Music: “Morning”, “Life of Riley”, “Windswept”, “Clear Air”, “Carefree” and “Eternal Hope” by Kevin MacLeod (<a href="https://incompetech.com/">incompetech.com</a>), under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cut to length.</p>
     </details>
   </div>
 </footer>
 
-<script src="site.js?v=20261223b" defer></script>
+<script src="site.js?v=20261223c" defer></script>
 </body>
 </html>
